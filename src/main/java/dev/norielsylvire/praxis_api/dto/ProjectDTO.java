@@ -1,22 +1,24 @@
+package dev.norielsylvire.praxis_api.dto;
+
 public class ProjectDTO {
-	private Long id;
+	private Integer id;
 	private String title;
 	private String description;
 
 	public ProjectDTO() {
 	}
 
-	public ProjectDTO(Long id, String title, String description) {
+	public ProjectDTO(Integer id, String title, String description) {
 		this.id = id;
 		this.title = title;
 		this.description = description;
 	}
 
-	public Long getId() {
+	public Integer getId() {
 		return id;
 	}
 
-	public void setId(Long id) {
+	public void setId(Integer id) {
 		this.id = id;
 	}
 

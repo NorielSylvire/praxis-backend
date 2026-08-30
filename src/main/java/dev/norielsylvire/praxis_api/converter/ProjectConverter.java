@@ -1,11 +1,21 @@
 package dev.norielsylvire.praxis_api.converter;
 
-import
+import dev.norielsylvire.praxis_api.dto.ProjectDTO;
+import dev.norielsylvire.praxis_api.entity.Project;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+import org.springframework.stereotype.Component;
 
 @Component
 public class ProjectConverter {
 
 	public ProjectDTO convertToDTO(Project project) {
+		if (project == null) {
+			return null;
+		}
+
 		ProjectDTO projectDTO = new ProjectDTO();
 
 		projectDTO.setId(project.getId());
@@ -16,6 +26,10 @@ public class ProjectConverter {
 	}
 
 	public Project convertToEntity(ProjectDTO projectDTO) {
+		if (projectDTO == null) {
+			return null;
+		}
+
 		Project project = new Project();
 
 		project.setId(projectDTO.getId());

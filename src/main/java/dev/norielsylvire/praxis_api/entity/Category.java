@@ -16,7 +16,7 @@ public class Category {
 	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
+	private Integer id;
 
 	@Column(nullable = false)
 	private String name;
@@ -34,13 +34,27 @@ public class Category {
 	@Column(nullable = false)
 	private Integer order;
 
+	// Constructors
+	
+	public Category() {
+	}
+
+	public Category(Integer id, String name, String description, Project project, String color, Integer order) {
+		this.id = id;
+		this.name = name;
+		this.project = project;
+		this.description = description;
+		this.color = color;
+		this.order = order;
+	}
+
 	// Getters and Setters
 
-	public Long getId() {
+	public Integer getId() {
 		return id;
 	}
 
-	public void setId(Long id) {
+	public void setId(Integer id) {
 		this.id = id;
 	}
 

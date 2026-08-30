@@ -16,7 +16,7 @@ public class Task {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
+	private Integer id;
 
 	@Column(nullable = false)
 	private String title;
@@ -32,13 +32,26 @@ public class Task {
 	@JoinColumn(name = "category_id", nullable = false)
 	private Category category;
 
+	// Constructors
+	
+	public Task() {
+	}
+
+	public Task(Integer id, String title, String description, Project project, Category category) {
+		this.id = id;
+		this.title = title;
+		this.description = description;
+		this.project = project;
+		this.category = category;
+	}
+
 	// Getters and Setters
 
-	public Long getId() {
+	public Integer getId() {
 		return id;
 	}
 
-	public void setId(Long id) {
+	public void setId(Integer id) {
 		this.id = id;
 	}
 
@@ -56,6 +69,14 @@ public class Task {
 
 	public void setDescription(String description) {
 		this.description = description;
+	}
+
+	public Project getProject() {
+		return project;
+	}
+
+	public void setProject(Project project) {
+		this.project = project;
 	}
 
 	public Category getCategory() {

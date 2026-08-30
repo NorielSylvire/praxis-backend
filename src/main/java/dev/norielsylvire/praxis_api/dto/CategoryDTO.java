@@ -1,5 +1,7 @@
+package dev.norielsylvire.praxis_api.dto;
+
 public class CategoryDTO {
-	private Long id;
+	private Integer id;
 	private String name;
 	private String description;
 	private ProjectDTO project;
@@ -9,7 +11,7 @@ public class CategoryDTO {
 	public CategoryDTO() {
 	}
 
-	public CategoryDTO(Long id, String name, String description, ProjectDTO project, String color, Integer order) {
+	public CategoryDTO(Integer id, String name, String description, ProjectDTO project, String color, Integer order) {
 		this.id = id;
 		this.name = name;
 		this.description = description;
@@ -18,11 +20,11 @@ public class CategoryDTO {
 		this.order = order;
 	}
 
-	public Long getId() {
+	public Integer getId() {
 		return id;
 	}
 
-	public void setId(Long id) {
+	public void setId(Integer id) {
 		this.id = id;
 	}
 
