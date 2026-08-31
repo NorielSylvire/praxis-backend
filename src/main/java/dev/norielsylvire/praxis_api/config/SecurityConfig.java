@@ -7,6 +7,11 @@ import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.context.annotation.Bean;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 
 import java.util.List;
 
@@ -22,6 +27,17 @@ public class SecurityConfig {
 			.httpBasic(httpBasic -> {});
 
 		return http.build();
+	}
+
+	@Bean
+	public UserDetailsService userDetailsService() {
+	    UserDetails admin = User
+	        .withUsername("admin")
+	        .password("{noop}admin")
+	        .roles("ADMIN")
+	        .build();
+	
+	    return new InMemoryUserDetailsManager(admin);
 	}
 
 	@Bean
